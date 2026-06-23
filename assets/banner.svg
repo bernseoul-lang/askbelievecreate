@@ -1,0 +1,49 @@
+<svg width="900" height="260" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe3f0"/>
+      <stop offset="50%" stop-color="#ffb6d9"/>
+      <stop offset="100%" stop-color="#c9a3ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="260" rx="28" fill="url(#bg)"/>
+
+  <!-- soft glow blobs -->
+  <circle cx="80" cy="60" r="70" fill="url(#glow)"/>
+  <circle cx="820" cy="200" r="90" fill="url(#glow)"/>
+
+  <!-- stars -->
+  <g fill="#fff">
+    <text x="60" y="50" font-size="26">✨</text>
+    <text x="780" y="60" font-size="22">⭐</text>
+    <text x="120" y="220" font-size="20">🌸</text>
+    <text x="750" y="210" font-size="24">💫</text>
+    <text x="40" y="170" font-size="18">🦋</text>
+    <text x="850" y="130" font-size="20">🌷</text>
+  </g>
+
+  <!-- crown -->
+  <text x="430" y="80" font-size="48">👑</text>
+
+  <!-- title -->
+  <text x="450" y="150" font-family="Segoe UI, Trebuchet MS, sans-serif" font-size="46" font-weight="bold"
+        text-anchor="middle" fill="#e85a9b" stroke="#ffffff" stroke-width="2">
+    Dream • Believe • Create
+  </text>
+
+  <!-- subtitle -->
+  <text x="450" y="190" font-family="Segoe UI, Trebuchet MS, sans-serif" font-size="20"
+        text-anchor="middle" fill="#7a3b58">
+    a magical corner for girls who dream big 🌙💖
+  </text>
+
+  <!-- hearts row -->
+  <text x="380" y="225" font-size="22">💗</text>
+  <text x="430" y="225" font-size="22">🌟</text>
+  <text x="480" y="225" font-size="22">💗</text>
+</svg>
