@@ -7,8 +7,9 @@
 ### A cute pink website for young girls who want to achieve their dreams ✨
 
 [![Live Demo](https://img.shields.io/badge/✨_Live_Demo-ff7eb6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://bernseoul-lang.github.io/askbelievecreate/)
-[![Made with HTML](https://img.shields.io/badge/Made_with-HTML5%20%26%20CSS-ffb6d9?style=for-the-badge)](#)
-[![Girls Dream Big](https://img.shields.io/badge/girls-dream%20big-c9a3ff?style=for-the-badge)](#)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)](#)
+[![Vite](https://img.shields.io/badge/Vite-8-ffb6d9?style=for-the-badge&logo=vite&logoColor=white)](#)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/bernseoul-lang/askbelievecreate/deploy.yml?style=for-the-badge&label=deploy&color=c9a3ff)](https://github.com/bernseoul-lang/askbelievecreate/actions/workflows/deploy.yml)
 
 </div>
 
@@ -48,20 +49,76 @@ The site features:
 - 🎨 Soft pink & lavender gradients with hand-styled cards
 - ✨ An interactive wish-making box that responds with encouragement
 
-## 🛠️ Tech
+## 🛠️ Tech stack
 
-Just plain **HTML, CSS, and vanilla JavaScript** — no frameworks, no build step.
-Open `index.html` directly in a browser, or visit the [live demo](https://bernseoul-lang.github.io/askbelievecreate/).
+| Layer | Choice | Why |
+|---|---|---|
+| UI | **React 19** | Functional components, hooks (`useState`, `useMemo`) for the wish form and sparkle field |
+| Build tool | **Vite 8** | Instant HMR dev server, fast esbuild-based production bundling |
+| Styling | Plain **CSS** (custom properties, no UI library) | Full control over the hand-tuned pink theme and CSS animations |
+| Deployment | **GitHub Actions → GitHub Pages** | CI builds the app and publishes `dist/` on every push to `main` |
+| Linting | **ESLint** (flat config) with `eslint-plugin-react-hooks` | Catches hook-rule violations and unused code |
+
+### Architecture
+
+The page is composed of small, single-responsibility components:
+
+```
+App
+├── Sparkles          ← background particle field (useSparkles hook + useMemo)
+├── Header             ← title, crown, in-page nav
+├── Dream / Language / Ask / Believe   ← static content sections (Section wrapper)
+├── Create             ← controlled form, local state, no backend
+└── Footer
+```
+
+- `useSparkles` (custom hook) generates a memoized array of particles with randomized
+  position/timing — computed once per mount, not on every re-render.
+- `Section` is a small reusable layout component (`id`, `step`, `title`, children) so each
+  content section shares the same card styling without duplicating markup.
+- `Create` demonstrates basic controlled-input state management (`useState` for the
+  textarea value and the resulting encouragement message).
+
+## 🚀 Run it locally
+
+```bash
+git clone https://github.com/bernseoul-lang/askbelievecreate.git
+cd askbelievecreate
+npm install
+npm run dev       # start the Vite dev server with HMR
+npm run build     # production build → dist/
+npm run preview   # preview the production build locally
+npm run lint       # run ESLint
+```
+
+Or skip all that and just visit the [live demo](https://bernseoul-lang.github.io/askbelievecreate/).
 
 ## 📁 Project structure
 
 ```
 askbelievecreate/
-├── index.html        ← the whole site
-├── assets/
-│   ├── banner.svg     ← cute pink header banner
-│   └── footer.svg      ← cute pink footer banner
-└── README.md
+├── .github/workflows/deploy.yml   ← CI: build & deploy to GitHub Pages
+├── index.html                      ← Vite entry HTML
+├── src/
+│   ├── main.jsx                    ← React root
+│   ├── App.jsx                     ← composes all sections
+│   ├── index.css                   ← global pink theme styles
+│   ├── hooks/
+│   │   └── useSparkles.js          ← background particle generator hook
+│   └── components/
+│       ├── Sparkles.jsx
+│       ├── Header.jsx
+│       ├── Section.jsx
+│       ├── Dream.jsx
+│       ├── Language.jsx
+│       ├── Ask.jsx
+│       ├── Believe.jsx
+│       ├── Create.jsx
+│       └── Footer.jsx
+├── assets/                         ← README banner/footer illustrations (SVG)
+├── public/                         ← static assets served as-is (favicon)
+├── vite.config.js
+└── package.json
 ```
 
 ---
