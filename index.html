@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream ✨ Believe ✨ Create</title>
+<style>
+  :root{
+    --pink-light:#ffe3f0;
+    --pink-mid:#ffb6d9;
+    --pink-deep:#ff7eb6;
+    --pink-dark:#e85a9b;
+    --purple:#c9a3ff;
+    --cream:#fff8fb;
+    --text:#7a3b58;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', 'Trebuchet MS', sans-serif;
+    background:linear-gradient(180deg,var(--pink-light) 0%, var(--cream) 40%, var(--pink-light) 100%);
+    color:var(--text);
+    overflow-x:hidden;
+  }
+  .sparkles{
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    pointer-events:none;
+    z-index:0;
+  }
+  .sparkle{
+    position:absolute;
+    font-size:1.2rem;
+    opacity:0.6;
+    animation:float 8s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-25px) rotate(15deg);}
+  }
+  header{
+    text-align:center;
+    padding:70px 20px 40px;
+    position:relative;
+    z-index:1;
+  }
+  header h1{
+    font-size:3rem;
+    margin:0;
+    color:var(--pink-dark);
+    text-shadow:2px 2px 0 #fff, 0 0 20px var(--pink-mid);
+    letter-spacing:2px;
+  }
+  header p{
+    font-size:1.2rem;
+    color:var(--text);
+    margin-top:10px;
+  }
+  .crown{
+    font-size:2.5rem;
+    animation:bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+  }
+  nav{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin:20px 0 50px;
+    position:relative;
+    z-index:1;
+  }
+  nav a{
+    text-decoration:none;
+    background:#fff;
+    color:var(--pink-dark);
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    box-shadow:0 4px 10px rgba(255,126,182,0.3);
+    border:2px solid var(--pink-mid);
+    transition:all 0.25s ease;
+  }
+  nav a:hover{
+    background:var(--pink-deep);
+    color:#fff;
+    transform:translateY(-4px) scale(1.05);
+  }
+  .section{
+    max-width:900px;
+    margin:0 auto 70px;
+    padding:0 25px;
+    position:relative;
+    z-index:1;
+  }
+  .card{
+    background:#fff;
+    border-radius:28px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(255,126,182,0.18);
+    border:3px solid var(--pink-mid);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:-40px;right:-40px;
+    width:120px;height:120px;
+    background:radial-gradient(circle, var(--pink-light), transparent);
+    border-radius:50%;
+  }
+  .section h2{
+    font-size:2rem;
+    color:var(--pink-dark);
+    margin-top:0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section p, .section li{
+    font-size:1.05rem;
+    line-height:1.7;
+  }
+  .badge{
+    display:inline-block;
+    background:var(--pink-light);
+    color:var(--pink-dark);
+    padding:4px 14px;
+    border-radius:20px;
+    font-size:0.8rem;
+    font-weight:bold;
+    margin-bottom:14px;
+  }
+  .quote-box{
+    background:linear-gradient(135deg, var(--pink-mid), var(--purple));
+    color:#fff;
+    border-radius:24px;
+    padding:30px;
+    text-align:center;
+    font-size:1.3rem;
+    font-style:italic;
+    box-shadow:0 8px 20px rgba(201,163,255,0.4);
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:20px;
+  }
+  .mini-card{
+    background:var(--cream);
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    border:2px dashed var(--pink-mid);
+    transition:transform 0.25s ease;
+  }
+  .mini-card:hover{
+    transform:translateY(-6px) rotate(-1deg);
+  }
+  .mini-card .icon{
+    font-size:2rem;
+    display:block;
+    margin-bottom:8px;
+  }
+  textarea, input[type=text]{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:2px solid var(--pink-mid);
+    font-size:1rem;
+    font-family:inherit;
+    resize:vertical;
+    margin-top:10px;
+  }
+  button.dream-btn{
+    margin-top:14px;
+    background:var(--pink-deep);
+    color:#fff;
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 6px 14px rgba(255,126,182,0.4);
+    transition:transform 0.2s ease;
+  }
+  button.dream-btn:hover{
+    transform:scale(1.06);
+  }
+  #wish-output{
+    margin-top:18px;
+    padding:16px;
+    border-radius:14px;
+    background:var(--pink-light);
+    display:none;
+    font-weight:bold;
+    color:var(--pink-dark);
+    text-align:center;
+  }
+  footer{
+    text-align:center;
+    padding:40px 20px;
+    color:var(--pink-dark);
+    font-size:0.95rem;
+    position:relative;
+    z-index:1;
+  }
+  footer .heart{
+    animation:bounce 1.5s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<header>
+  <div class="crown">👑</div>
+  <h1>Dream • Believe • Create</h1>
+  <p>A magical little corner for girls who dare to dream big ✨🌸</p>
+</header>
+
+<nav>
+  <a href="#dream">🌙 Dream</a>
+  <a href="#language">💬 Language</a>
+  <a href="#ask">❓ Ask</a>
+  <a href="#believe">💖 Believe</a>
+  <a href="#create">🎨 Create</a>
+</nav>
+
+<section class="section" id="dream">
+  <div class="card">
+    <span class="badge">STEP 1</span>
+    <h2>🌙 Dream</h2>
+    <p>Every amazing thing in this world started as a tiny dream in someone's heart. Yours can be the next one! Close your eyes and imagine — what do you want to be? What do you want to change? There is no dream too big or too silly.</p>
+    <div class="quote-box">"All our dreams can come true, if we have the courage to pursue them." 🌸</div>
+  </div>
+</section>
+
+<section class="section" id="language">
+  <div class="card">
+    <span class="badge">STEP 2</span>
+    <h2>💬 Language</h2>
+    <p>The words you say to yourself matter. Speak kindly, speak boldly, speak like the hero of your own story. Try swapping these phrases:</p>
+    <div class="grid">
+      <div class="mini-card"><span class="icon">🙅‍♀️</span>"I can't do this"<br><strong>→ "I'm still learning!"</strong></div>
+      <div class="mini-card"><span class="icon">🙅‍♀️</span>"I'm not good enough"<br><strong>→ "I'm getting better every day"</strong></div>
+      <div class="mini-card"><span class="icon">🙅‍♀️</span>"It's too hard"<br><strong>→ "This is a challenge I can grow from"</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ask">
+  <div class="card">
+    <span class="badge">STEP 3</span>
+    <h2>❓ Ask</h2>
+    <p>Curious minds change the world! Never be afraid to ask questions — to your teachers, your parents, your books, and most of all, to yourself.</p>
+    <div class="grid">
+      <div class="mini-card"><span class="icon">🌟</span>What makes me happy?</div>
+      <div class="mini-card"><span class="icon">🌟</span>Who can I learn from?</div>
+      <div class="mini-card"><span class="icon">🌟</span>What's one small step I can take today?</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="believe">
+  <div class="card">
+    <span class="badge">STEP 4</span>
+    <h2>💖 Believe</h2>
+    <p>Belief is the magic ingredient that turns dreams into plans, and plans into reality. You are capable, you are strong, and you are enough — exactly as you are, right now.</p>
+    <div class="quote-box">"She believed she could, so she did." 💫</div>
+  </div>
+</section>
+
+<section class="section" id="create">
+  <div class="card">
+    <span class="badge">STEP 5</span>
+    <h2>🎨 Create</h2>
+    <p>Now it's time to make your dream real! Write down one wish, and let's send a little sparkle of belief out into the universe.</p>
+    <textarea id="wish-input" placeholder="My dream is to..." rows="3"></textarea>
+    <button class="dream-btn" onclick="makeWish()">✨ Make a Wish ✨</button>
+    <div id="wish-output"></div>
+  </div>
+</section>
+
+<footer>
+  Made with <span class="heart">💗</span> for every girl who dreams big.
+</footer>
+
+<script>
+  const container = document.getElementById('sparkles');
+  const emojis = ['✨','🌸','💖','⭐','🦋','🌷'];
+  for(let i=0;i<28;i++){
+    const s = document.createElement('div');
+    s.className='sparkle';
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left = Math.random()*100+'vw';
+    s.style.top = Math.random()*100+'vh';
+    s.style.animationDelay = (Math.random()*8)+'s';
+    s.style.fontSize = (0.8+Math.random()*1.4)+'rem';
+    container.appendChild(s);
+  }
+
+  function makeWish(){
+    const input = document.getElementById('wish-input');
+    const out = document.getElementById('wish-output');
+    const wish = input.value.trim();
+    if(!wish){
+      out.textContent = "Type your dream first, sweetie! 🌸";
+    } else {
+      out.textContent = "✨ Your wish \"" + wish + "\" has been sent out into the stars! Believe in it, and start creating it today. 💫";
+    }
+    out.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
